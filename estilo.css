@@ -1,0 +1,201 @@
+/* J Soares: página de parceria. Uma cena 3D fixa atrás; o texto rola por cima. */
+:root{--preto:#141414;--papel:#F2EEE6;--laranja:#FF4F1A;--corpo:#CFCAC0;--quieto:#A29D94;--fio:rgba(242,238,230,.17);
+--margem:clamp(22px,5.2vw,104px);--peso:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--preto);scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{color:var(--papel);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:2px solid var(--papel);outline-offset:5px}
+img{display:block}
+#palco{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s}
+.tem-3d #palco{opacity:1}
+header,main,footer{position:relative;z-index:1}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--laranja);letter-spacing:-.015em;font-size:1.13em;line-height:.8}
+.mono-rot{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--quieto)}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h2{font-size:clamp(38px,min(5vw,9.6vh),88px);letter-spacing:-.045em;line-height:1;margin-top:18px}
+
+/* Topo */
+header{position:fixed;inset:0 0 auto;z-index:5}
+header::before{content:"";position:absolute;inset:0 0 -26px;background:linear-gradient(#141414 74%,rgba(20,20,20,0));opacity:0;transition:opacity .35s;pointer-events:none}
+.rolou header::before{opacity:1}
+@media (min-width:861px){.j-canto header::before{-webkit-mask:linear-gradient(90deg,#000 42%,transparent 66%);mask:linear-gradient(90deg,#000 42%,transparent 66%)}}
+header .wrap>a:first-child{transition:opacity .4s,transform .5s var(--peso)}header .btn{transition:transform .6s var(--peso)}
+.j-canto header .wrap>a:first-child{opacity:0;transform:translateX(-14px);pointer-events:none}.j-canto header .btn{transform:translateX(-84px)}
+header .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;padding:16px var(--margem)}
+header img{height:46px;width:auto;transition:transform .5s var(--peso)}
+header a:first-child:hover img{transform:translateY(-2px) scale(1.04)}
+
+/* Botão: a luz entra por onde o mouse entra e corre a borda */
+.btn{--mx:50%;--my:50%;position:relative;display:inline-block;text-decoration:none;font-weight:600;font-size:17px;line-height:1.2;color:#141414;touch-action:manipulation;border-radius:3px;transition:transform .45s var(--peso)}
+.btn span{position:relative;display:block;padding:19px 28px;border-radius:3px;overflow:hidden;background:var(--laranja);transition:color .16s}
+.btn span::before{content:"";position:absolute;left:var(--mx);top:var(--my);width:0;height:0;border-radius:50%;background:var(--papel);transform:translate(-50%,-50%);transition:width .5s var(--peso),height .5s var(--peso);z-index:-1}
+.btn span{isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;border:1px solid var(--laranja);border-radius:3px;opacity:0;transition:inset .45s var(--peso),opacity .25s;pointer-events:none}
+.btn-linha{color:var(--papel)}
+.btn-linha span{background:rgba(20,20,20,.72);box-shadow:inset 0 0 0 1px rgba(242,238,230,.34)}
+.btn-linha::after{border-color:var(--papel)}
+header .btn{font-size:15px}header .btn span{padding:14px 20px}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-3px);transition-duration:.16s}
+  .btn:hover span{color:#141414}
+  .btn:hover span::before{width:var(--r,640px);height:var(--r,640px)}
+  .btn:hover::after{inset:-7px;opacity:.9;transition-duration:.22s,.1s}
+}
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.06s}
+.acoes{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px}
+
+/* 1. Abertura */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1200px}
+.hero .wrap{height:100%;padding:0 var(--margem)}
+.fala{position:absolute;z-index:2;left:var(--margem);bottom:clamp(36px,8vh,92px);width:min(48vw,900px)}
+h1{font-size:clamp(44px,min(5.5vw,10.6vh),108px);letter-spacing:-.052em;line-height:.97;margin-top:20px}
+.lead{max-width:31em;margin-top:26px;color:var(--corpo);font-size:clamp(17px,1.22vw,20px)}
+.foto{--a:min(70vh,42.5vw,900px);--a:min(70svh,42.5vw,900px)}.foto img{position:absolute;left:calc(72.8vw - var(--a)*.6465);bottom:0;height:var(--a);width:calc(var(--a)*1.293);max-width:none}
+.tem-3d .foto img{opacity:0}
+.legenda{position:absolute;z-index:2;left:max(calc(72.8vw - var(--a)*.83),calc(var(--margem) + 462px));bottom:clamp(36px,8vh,92px);padding-bottom:6px;font-size:15px;line-height:1.45;color:var(--corpo)}
+.legenda b{display:block;color:var(--papel);font-size:17px;font-weight:600}
+
+/* 2. Como funciona: as três etapas juntas, uma tela só, presa por pouco; a imagem ao lado se transforma */
+.bloco{position:relative}
+.bloco .wrap{padding:0 var(--margem)}
+.trilho-como{position:relative}.js:not(.sem-3d) .trilho-como{height:225vh;height:calc(100svh + 125vh)}
+.trilho-como .wrap{min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-top:76px}.js:not(.sem-3d) .trilho-como .wrap{position:sticky;top:0;height:100vh;height:100svh}
+#como h2{max-width:9.4em;font-size:clamp(36px,min(4.3vw,8.2vh),76px)}
+.passos{width:min(43vw,660px);margin-top:min(4.4vh,40px);border-top:1px solid var(--fio)}
+.passo{position:relative;display:grid;grid-template-columns:52px 1fr;padding:min(2.3vh,21px) 0 min(2.4vh,22px);border-bottom:1px solid var(--fio);cursor:pointer}
+.passo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--laranja);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--peso)}
+.passo.acesa::after{transform:none;transition-duration:.32s}
+.passo .n{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--quieto);line-height:1;padding-top:.62em;transition:color .2s}.passo.acesa .n{color:var(--laranja)}
+.passo h3{font-size:clamp(23px,min(2.1vw,3.8vh),36px);letter-spacing:-.034em;line-height:1.15}
+.passo p{grid-column:2;color:var(--corpo);font-size:clamp(16px,.95vw,19px);line-height:1.45;margin-top:4px;max-width:33em}
+.passo>*{transition:opacity .22s,color .2s,transform .45s var(--peso)}
+.tem-3d .escolhendo .passo:not(.acesa)>*{opacity:.56}.passo.acesa h3,.passo.acesa p{transform:translateX(8px)}
+@media (hover:hover){.tem-3d .escolhendo .passo:not(.acesa):hover>*{opacity:.9}}
+
+/* 3. Especialistas: antes, o J cresce e se parte; depois, uma peça por área */
+#areas{padding-top:112vh}
+.trilho{height:300vh}
+.trilho .wrap{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-top:76px}
+#areas h2{max-width:9em;font-size:clamp(36px,min(4.6vw,8.6vh),80px)}
+.areas{width:46vw;margin-top:min(4.4vh,40px);border-top:1px solid var(--fio)}
+.area{position:relative;display:block;padding:min(2.1vh,19px) 0 min(2.2vh,20px);border-bottom:1px solid var(--fio);cursor:default}
+.area::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--laranja);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--peso)}
+.area img{display:none}
+html:not(.tem-3d) .area img{display:block;width:32px;height:32px;margin-bottom:8px}
+.area h3{font-size:clamp(22px,min(2vw,3.6vh),34px);letter-spacing:-.032em;line-height:1.15}
+.area p{font-size:16px;line-height:1.45;margin-top:3px;color:var(--corpo);max-width:32em}
+.area>*{transition:opacity .22s,transform .45s var(--peso)}
+.tem-3d .areas.escolhendo .area:not(.acesa) h3{opacity:.62}.tem-3d .areas.escolhendo .area:not(.acesa) p{opacity:.6}
+.area.acesa::after{transform:none;transition-duration:.32s}
+.area.acesa>*{transform:translateX(14px);transition-duration:.1s,.2s}
+
+/* 4. Sobre: cada experiência encaixa uma peça */
+.sobre{padding:34vh 0 30vh}
+.sobre .wrap{display:grid;grid-template-columns:28vw 1fr;column-gap:33vw;align-items:start}
+.conta{position:sticky;top:min(24vh,220px)}
+.sobre h2{font-size:clamp(38px,min(4vw,8.6vh),76px)}
+.sobre .texto{color:var(--corpo);font-size:18px;max-width:27em;margin-top:26px}
+.linha-tempo{list-style:none}
+.linha-tempo li{min-height:46vh;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:clamp(18px,1.45vw,22px);line-height:1.4;color:var(--quieto);transition:color .25s}
+.linha-tempo b{display:block;color:var(--papel);font-weight:600;font-size:1.32em;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px;display:inline}
+.linha-tempo li>*{transition:transform .5s var(--peso),opacity .25s;opacity:.62}
+.ano{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--quieto)}
+.linha-tempo li.aqui{color:var(--corpo)}
+.linha-tempo li.aqui>*{opacity:1;transform:translateX(10px);transition-duration:.25s,.12s}
+.linha-tempo li.aqui .ano{color:var(--laranja)}
+
+/* 5. Parceiro */
+.parceiro{min-height:100vh;min-height:100svh}
+.parceiro .wrap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:88px;padding-bottom:36px}
+.parceiro h2{font-size:clamp(46px,min(6.6vw,12vh),128px);letter-spacing:-.055em;line-height:.92;max-width:7.4em}
+.parceiro p{color:var(--corpo);font-size:clamp(17px,1.25vw,20px);max-width:34em;margin-top:min(3vh,28px)}
+.quem{width:min(43vw,620px);margin-top:min(2.8vh,26px);font-size:17px;font-weight:500}
+.quem span{position:relative;display:flex;align-items:center;min-height:min(5vh,46px);border-bottom:1px solid var(--fio);cursor:default;transition:padding .4s var(--peso),color .12s}
+.quem span::after{content:"";position:absolute;right:0;bottom:-3.5px;width:6px;height:6px;background:var(--laranja);transition:transform .35s var(--peso)}
+.quem span::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--laranja);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--peso)}
+@media (hover:hover){.quem span:hover{padding-left:12px;transition-duration:.18s,.08s}.quem span:hover::before{transform:none;transition-duration:.24s}.quem span:hover::after{transform:scale(1.7);transition-duration:.12s}}
+.parceiro .acoes{margin-top:min(4vh,36px)}
+
+/* Rodapé */
+footer{background:#0f0f0f;font-size:15px;line-height:1.65;color:var(--quieto);padding:44px 0 52px}
+footer .wrap{padding:0 var(--margem);display:grid;grid-template-columns:1fr auto;gap:26px 40px}
+.ponto{color:var(--laranja)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;align-self:start}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;color:var(--papel);text-decoration:none;background:linear-gradient(var(--laranja),var(--laranja)) 0 34px/0 1px no-repeat;transition:background-size .4s var(--peso)}
+@media (hover:hover){footer nav a:hover{background-size:100% 1px;transition-duration:.2s}}
+.aviso{grid-column:1/-1;max-width:76ch;font-size:14px}
+
+/* Sem WebGL: o símbolo segura a cena e a página encurta */
+.j-parado{position:absolute;right:4vw;top:14vh;height:70vh;width:auto;opacity:.5;z-index:0;pointer-events:none}
+.tem-3d .j-parado{display:none}
+.sem-3d #areas{padding-top:12vh}.sem-3d .trilho{height:auto}.sem-3d .linha-tempo li{min-height:0;padding:18px 0}.sem-3d .sobre{padding:14vh 0}.sem-3d .linha-tempo li>*{opacity:1}
+
+.pega{position:fixed;left:0;top:0;width:112px;height:112px;margin:-56px 0 0 -56px;z-index:4;touch-action:none;display:none;border-radius:50%;-webkit-user-select:none;user-select:none}
+
+/* ================= CELULAR: composição própria, em pé. A cena ocupa a tela; o texto mora embaixo, onde está o polegar. ================= */
+@media (max-width:860px){
+  :root{--margem:max(22px,env(safe-area-inset-left))}
+  body{font-size:16px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}p,h1,h2,h3{-webkit-user-select:text;user-select:text}
+  header .wrap{padding:calc(10px + env(safe-area-inset-top)) var(--margem) 10px}header img{height:42px}header a:first-child{padding:2px 8px 2px 0}header .btn{font-size:14px}header .btn span{padding:14px 15px}
+  /* 1. retrato inteiro, o gancho à frente; o texto e o WhatsApp logo abaixo */
+  .hero{height:auto;min-height:100svh;max-height:none}
+  .hero .wrap{min-height:100svh;height:auto;display:flex;flex-direction:column;padding:calc(62px + env(safe-area-inset-top)) var(--margem) calc(14px + env(safe-area-inset-bottom))}
+  .foto{--a:clamp(230px,calc(100svh - 474px),min(94vw,440px));order:1;position:relative;flex:1 1 auto;min-height:var(--a)}
+  .foto img{left:calc(50% - var(--a)*.6765);bottom:0}
+  .legenda{left:0;top:14px;bottom:auto;padding:0;font-size:14px;line-height:1.35}.legenda b{font-size:15px}
+  .legenda{transition:opacity .16s}.rolou .legenda{opacity:0}
+  .fala{position:relative;left:auto;bottom:auto;width:auto;order:2;margin-top:20px}
+  h1{font-size:clamp(35px,10.6vw,58px);line-height:.98;margin-top:7px}
+  .hero .mono-rot{font-size:14px;letter-spacing:-.03em}
+  .lead{font-size:16px;line-height:1.42;margin-top:12px}
+  .acoes{gap:10px;margin-top:16px}.btn{font-size:16px}.btn span{padding:18px 20px}
+  .hero .acoes{flex-wrap:nowrap}.hero .btn{flex:1 1 auto;text-align:center;font-size:15px;white-space:nowrap}.hero .btn span{padding:18px 10px}
+  .j-canto header .wrap>a:first-child,.j-canto header .btn{opacity:1;transform:none}
+
+  h2,#como h2,#areas h2{font-size:clamp(28px,8.4vw,46px);margin-top:8px;line-height:1.02;max-width:none;letter-spacing:-.04em}
+
+  /* 2 e 3. título em cima, figura inteira no meio, texto embaixo */
+  .js:not(.sem-3d) .trilho-como .wrap,.js:not(.sem-3d) .trilho .wrap{position:sticky;top:0;height:100svh;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:calc(76px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .js:not(.sem-3d) .trilho-como{height:225svh}
+  .passos{width:100%;margin-top:auto;border:0}
+  .passo{grid-template-columns:32px 1fr;padding:9px 0 10px}.passo .n{font-size:13px;padding-top:.42em}.passo h3{font-size:20px}.passo p{font-size:14.5px;line-height:1.38;margin-top:2px}
+  .passo.acesa h3,.passo.acesa p{transform:none}
+  #areas{padding-top:12svh}
+  .js:not(.sem-3d) .trilho{height:325svh}
+  .areas{width:100%;border:0;margin-top:auto}
+  .js:not(.sem-3d) .areas{display:grid;padding-top:22px;position:relative}
+  .js:not(.sem-3d) .area{grid-area:1/1;position:static;padding:0;border:0;min-height:128px}
+  .js:not(.sem-3d) .area::after{left:calc(var(--i)*25% + 2px);right:auto;top:0;bottom:auto;width:calc(25% - 10px);height:2px;transform:none;background:rgba(242,238,230,.2);transition:background .3s}
+  .area:nth-child(1){--i:0}.area:nth-child(2){--i:1}.area:nth-child(3){--i:2}.area:nth-child(4){--i:3}
+  .js:not(.sem-3d) .area.acesa::after{background:var(--laranja)}
+  .area h3{font-size:clamp(27px,8vw,42px);line-height:1.04}.area p{font-size:16.5px;line-height:1.45;margin-top:8px;max-width:24em}
+  .js:not(.sem-3d) .area>*,.tem-3d .areas.escolhendo .area:not(.acesa)>:is(h3,p){opacity:0;transform:translateY(12px);transition:opacity .28s,transform .4s var(--peso)}
+  .js:not(.sem-3d) .area.acesa>*{opacity:1;transform:none;transition:opacity .35s .12s,transform .5s .1s var(--peso)}
+
+  /* 4. a história: o J se remonta em cima, a lista inteira embaixo */
+  .sobre{padding:26svh 0 0}
+  .sobre .wrap{display:block}
+  .conta{position:relative;top:auto;padding-bottom:2svh}
+  .sobre h2{font-size:clamp(38px,11.4vw,62px)}
+  .sobre .texto{font-size:17px;line-height:1.5;margin-top:16px}
+  .js:not(.sem-3d) .trilho-tempo{height:215svh}
+  .js:not(.sem-3d) .linha-tempo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .linha-tempo li{min-height:0;gap:1px;justify-content:flex-start;padding:9px 30px 9px 0;font-size:15px;line-height:1.35;color:var(--corpo)}
+  .linha-tempo b{font-size:1.13em}.ano{font-size:13px}
+  .linha-tempo li>*{opacity:.5}.linha-tempo li.aqui>*{transform:none}
+
+  /* 5. os quatro públicos descem em fios pela calha direita até o J; embaixo dele, o botão */
+  .parceiro{min-height:0}
+  .parceiro .wrap{min-height:0;display:block;padding-top:22svh;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  .parceiro h2{font-size:clamp(48px,14.4vw,82px)}
+  .parceiro p{font-size:17px;line-height:1.5;margin-top:16px}
+  .quem{width:calc(100% - 46px);margin-top:16px;font-size:17px}.quem span{min-height:46px}
+  .parceiro .acoes{flex-direction:column;margin-top:max(42svh,310px)}.parceiro .btn{text-align:center}
+  .parceiro .btn span{padding:19px}
+  footer .wrap{grid-template-columns:1fr}footer nav a{margin-top:0;background-position:0 38px}
+  .j-parado{height:auto;width:78vw;top:74px;right:4vw}
+}
+@media (max-width:860px) and (max-height:760px){.legenda{top:5px;font-size:13px}.legenda b{font-size:14px}.passo p{font-size:14px}.passo{padding:7px 0 8px}.linha-tempo li{padding-top:6px;padding-bottom:6px;font-size:14.5px}}
+.sem-3d .trilho-como .wrap,.sem-3d .trilho .wrap{min-height:0;padding-top:12vh;padding-bottom:4vh}.sem-3d .passos,.sem-3d .areas{margin-top:26px}.sem-3d .parceiro .acoes{margin-top:30px}.sem-3d .area{padding:16px 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
