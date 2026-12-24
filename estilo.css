@@ -7,7 +7,7 @@ body{color:var(--papel);font-family:Inter,system-ui,sans-serif;font-size:17px;li
 a{color:inherit;-webkit-tap-highlight-color:transparent}
 a:focus-visible{outline:2px solid var(--papel);outline-offset:5px}
 img{display:block}
-#palco{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s}
+#palco{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;opacity:0}
 .tem-3d #palco{opacity:1}
 header,main,footer{position:relative;z-index:1}
 .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--laranja);letter-spacing:-.015em;font-size:1.13em;line-height:.8}
@@ -35,7 +35,7 @@ header a:first-child:hover img{transform:translateY(-2px) scale(1.04)}
 .btn-linha{color:var(--papel)}
 .btn-linha span{background:rgba(20,20,20,.72);box-shadow:inset 0 0 0 1px rgba(242,238,230,.34)}
 .btn-linha::after{border-color:var(--papel)}
-header .btn{font-size:15px}header .btn span{padding:14px 20px}
+header .btn{font-size:14px;font-weight:500;color:var(--papel);border-radius:99px}header .btn span{padding:10px 17px;border-radius:99px;background:rgba(20,20,20,.5);box-shadow:inset 0 0 0 1px rgba(255,79,26,.75)}header .btn::after{border-radius:99px}header .btn::before{content:"";position:absolute;inset:-6px 0}
 @media (hover:hover){
   .btn:hover{transform:translateY(-3px);transition-duration:.16s}
   .btn:hover span{color:#141414}
@@ -74,7 +74,7 @@ h1{font-size:clamp(44px,min(5.5vw,10.6vh),108px);letter-spacing:-.052em;line-hei
 @media (hover:hover){.tem-3d .escolhendo .passo:not(.acesa):hover>*{opacity:.9}}
 
 /* 3. Especialistas: antes, o J cresce e se parte; depois, uma peça por área */
-#areas{padding-top:112vh}
+#areas{padding-top:44vh}
 .trilho{height:300vh}
 .trilho .wrap{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-top:76px}
 #areas h2{max-width:9em;font-size:clamp(36px,min(4.6vw,8.6vh),80px)}
@@ -91,7 +91,7 @@ html:not(.tem-3d) .area img{display:block;width:32px;height:32px;margin-bottom:8
 .area.acesa>*{transform:translateX(14px);transition-duration:.1s,.2s}
 
 /* 4. Sobre: cada experiência encaixa uma peça */
-.sobre{padding:34vh 0 0}
+.sobre{padding:15vh 0 0}
 .sobre .wrap{display:grid;grid-template-columns:28vw 1fr;column-gap:33vw;align-items:start}
 .conta{position:sticky;top:min(24vh,220px)}.js:not(.sem-3d) .conta{min-height:calc(100vh - min(24vh,220px))}
 .sobre h2{font-size:clamp(38px,min(4vw,8.6vh),76px)}
@@ -139,7 +139,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;margin-top:-
 @media (max-width:860px){
   :root{--margem:max(22px,env(safe-area-inset-left))}
   body{font-size:16px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}p,h1,h2,h3{-webkit-user-select:text;user-select:text}
-  header .wrap{padding:calc(10px + env(safe-area-inset-top)) var(--margem) 10px}header img{height:42px}header a:first-child{padding:2px 8px 2px 0}header .btn{font-size:14px}header .btn span{padding:14px 15px}
+  header .wrap{padding:calc(10px + env(safe-area-inset-top)) var(--margem) 10px}header img{height:42px}header a:first-child{padding:2px 8px 2px 0}header .btn{font-size:13px}header .btn span{padding:9px 14px}
   /* 1. retrato inteiro, o gancho à frente; o texto e o WhatsApp logo abaixo */
   .hero{height:auto;min-height:100svh;max-height:none}
   .hero .wrap{min-height:100svh;height:auto;display:flex;flex-direction:column;padding:calc(62px + env(safe-area-inset-top)) var(--margem) calc(14px + env(safe-area-inset-bottom))}
@@ -163,8 +163,8 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;margin-top:-
   .passos{width:100%;margin-top:auto;border:0}
   .passo{grid-template-columns:32px 1fr;padding:9px 0 10px}.passo .n{font-size:13px;padding-top:.42em}.passo h3{font-size:20px}.passo p{font-size:14.5px;line-height:1.38;margin-top:2px}
   .passo.acesa h3,.passo.acesa p{transform:none}
-  #areas{padding-top:12svh}
-  .js:not(.sem-3d) .trilho{height:325svh}
+  #areas{padding-top:0}#como{margin-top:-46px}
+  .js:not(.sem-3d) .trilho{height:300svh}
   .areas{width:100%;border:0;margin-top:auto}
   .js:not(.sem-3d) .areas{display:grid;padding-top:22px;position:relative}
   .js:not(.sem-3d) .area{grid-area:1/1;position:static;padding:0;border:0;min-height:128px}
@@ -176,19 +176,19 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;margin-top:-
   .js:not(.sem-3d) .area.acesa>*{opacity:1;transform:none;transition:opacity .35s .12s,transform .5s .1s var(--peso)}
 
   /* 4. a história: o J se remonta em cima, a lista inteira embaixo */
-  .sobre{padding:26svh 0 0}
+  .sobre{padding:5svh 0 0}
   .sobre .wrap{display:block}
   .conta{position:relative;top:auto;padding-bottom:2svh}.js:not(.sem-3d) .conta{min-height:0}
   .sobre h2{font-size:clamp(38px,11.4vw,62px)}
   .sobre .texto{font-size:17px;line-height:1.5;margin-top:16px}
-  .js:not(.sem-3d) .trilho-tempo{height:270svh}
+  .js:not(.sem-3d) .trilho-tempo{height:245svh}
   .js:not(.sem-3d) .linha-tempo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
   .linha-tempo li{gap:1px;padding:9px 0;font-size:15px;line-height:1.35;color:var(--corpo)}
   .linha-tempo b{font-size:1.13em}.ano{font-size:13px}
 
   /* 5. o cubo desce a lista pela direita, linha por linha, e pousa no J; embaixo dele, o botão. Tudo na mesma tela */
-  .parceiro{min-height:0}.tem-3d:not(.parado) .parceiro::after{height:115svh}
-  .parceiro .wrap{min-height:0;display:block;padding-top:22svh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .parceiro{min-height:0}.tem-3d:not(.parado) .parceiro::after{height:100svh}
+  .parceiro .wrap{min-height:0;display:block;padding-top:9svh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
   .parceiro h2{font-size:clamp(48px,14.4vw,82px)}
   .parceiro p{font-size:17px;line-height:1.5;margin-top:24px}
   .quem{width:calc(100% - 14px);margin-top:16px;font-size:17px}.quem span{min-height:46px}
