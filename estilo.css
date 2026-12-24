@@ -91,30 +91,33 @@ html:not(.tem-3d) .area img{display:block;width:32px;height:32px;margin-bottom:8
 .area.acesa>*{transform:translateX(14px);transition-duration:.1s,.2s}
 
 /* 4. Sobre: cada experiência encaixa uma peça */
-.sobre{padding:34vh 0 30vh}
+.sobre{padding:34vh 0 0}
 .sobre .wrap{display:grid;grid-template-columns:28vw 1fr;column-gap:33vw;align-items:start}
-.conta{position:sticky;top:min(24vh,220px)}
+.conta{position:sticky;top:min(24vh,220px)}.js:not(.sem-3d) .conta{min-height:calc(100vh - min(24vh,220px))}
 .sobre h2{font-size:clamp(38px,min(4vw,8.6vh),76px)}
 .sobre .texto{color:var(--corpo);font-size:18px;max-width:27em;margin-top:26px}
 .linha-tempo{list-style:none}
-.linha-tempo li{min-height:46vh;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:clamp(18px,1.45vw,22px);line-height:1.4;color:var(--quieto);transition:color .25s}
+.js:not(.sem-3d) .trilho-tempo{height:290vh}.js:not(.sem-3d) .linha-tempo{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.linha-tempo li{display:flex;flex-direction:column;gap:5px;padding:min(1.9vh,17px) 0;font-size:clamp(16px,min(1.3vw,2.3vh),21px);line-height:1.4;color:var(--quieto);transition:color .3s}
 .linha-tempo b{display:block;color:var(--papel);font-weight:600;font-size:1.32em;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px;display:inline}
-.linha-tempo li>*{transition:transform .5s var(--peso),opacity .25s;opacity:.62}
+.linha-tempo li>*{transition:opacity .2s,transform .3s,clip-path .3s,color .3s}
+/* a experiência só abre quando o pedaço do J encaixa (classe .aberta) */
+.tem-3d:not(.parado) .linha-tempo li:not(.aberta)>*{opacity:0;transform:translateY(20px);clip-path:inset(0 0 100% 0)}
+.linha-tempo li.aberta>*{clip-path:inset(-20% 0 -20% 0);transition:opacity .3s,transform .6s var(--peso),clip-path .5s var(--peso),color .3s}.linha-tempo li.aberta>*+*{transition-delay:.07s}
+.linha-tempo li.aberta:not(.aqui) b{color:#cfcac0}
 .ano{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--quieto)}
 .linha-tempo li.aqui{color:var(--corpo)}
-.linha-tempo li.aqui>*{opacity:1;transform:translateX(10px);transition-duration:.25s,.12s}
 .linha-tempo li.aqui .ano{color:var(--laranja)}
 
 /* 5. Parceiro */
-.parceiro{min-height:100vh;min-height:100svh}
+.parceiro{min-height:100vh;min-height:100svh}.tem-3d:not(.parado) .parceiro::after{content:"";display:block;height:125vh}.tem-3d:not(.parado) .parceiro .wrap{position:sticky}
 .parceiro .wrap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:88px;padding-bottom:36px}
 .parceiro h2{font-size:clamp(46px,min(6.6vw,12vh),128px);letter-spacing:-.055em;line-height:.92;max-width:7.4em}
 .parceiro p{color:var(--corpo);font-size:clamp(17px,1.25vw,20px);max-width:34em;margin-top:min(3vh,28px)}
 .quem{width:min(43vw,620px);margin-top:min(2.8vh,26px);font-size:17px;font-weight:500}
-.quem span{position:relative;display:flex;align-items:center;min-height:min(5vh,46px);border-bottom:1px solid var(--fio);cursor:default;transition:padding .4s var(--peso),color .12s}
-.quem span::after{content:"";position:absolute;right:0;bottom:-3.5px;width:6px;height:6px;background:var(--laranja);transition:transform .35s var(--peso)}
-.quem span::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--laranja);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--peso)}
-@media (hover:hover){.quem span:hover{padding-left:12px;transition-duration:.18s,.08s}.quem span:hover::before{transform:none;transition-duration:.24s}.quem span:hover::after{transform:scale(1.7);transition-duration:.12s}}
+.quem span{position:relative;display:flex;align-items:center;min-height:min(5vh,46px);border-bottom:1px solid var(--fio);cursor:default;transition:color .16s}
+.quem span::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--laranja);transform-origin:100% 50%;transition:transform .5s var(--peso)}
+.tem-3d:not(.parado) .quem span:not(.acesa){color:var(--quieto)}.tem-3d:not(.parado) .quem span:not(.acesa)::before{transform:scaleX(0);transition-duration:.25s}
 .parceiro .acoes{margin-top:min(4vh,36px)}
 
 /* Rodapé */
@@ -129,9 +132,8 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;margin-top:-
 /* Sem WebGL: o símbolo segura a cena e a página encurta */
 .j-parado{position:absolute;right:4vw;top:14vh;height:70vh;width:auto;opacity:.5;z-index:0;pointer-events:none}
 .tem-3d .j-parado{display:none}
-.sem-3d #areas{padding-top:12vh}.sem-3d .trilho{height:auto}.sem-3d .linha-tempo li{min-height:0;padding:18px 0}.sem-3d .sobre{padding:14vh 0}.sem-3d .linha-tempo li>*{opacity:1}
+.sem-3d #areas{padding-top:12vh}.sem-3d .trilho{height:auto}.sem-3d .linha-tempo li{padding:18px 0}.sem-3d .sobre{padding:14vh 0}
 
-.pega{position:fixed;left:0;top:0;width:112px;height:112px;margin:-56px 0 0 -56px;z-index:4;touch-action:none;display:none;border-radius:50%;-webkit-user-select:none;user-select:none}
 
 /* ================= CELULAR: composição própria, em pé. A cena ocupa a tela; o texto mora embaixo, onde está o polegar. ================= */
 @media (max-width:860px){
@@ -176,22 +178,21 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;margin-top:-
   /* 4. a história: o J se remonta em cima, a lista inteira embaixo */
   .sobre{padding:26svh 0 0}
   .sobre .wrap{display:block}
-  .conta{position:relative;top:auto;padding-bottom:2svh}
+  .conta{position:relative;top:auto;padding-bottom:2svh}.js:not(.sem-3d) .conta{min-height:0}
   .sobre h2{font-size:clamp(38px,11.4vw,62px)}
   .sobre .texto{font-size:17px;line-height:1.5;margin-top:16px}
-  .js:not(.sem-3d) .trilho-tempo{height:215svh}
+  .js:not(.sem-3d) .trilho-tempo{height:270svh}
   .js:not(.sem-3d) .linha-tempo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-  .linha-tempo li{min-height:0;gap:1px;justify-content:flex-start;padding:9px 30px 9px 0;font-size:15px;line-height:1.35;color:var(--corpo)}
+  .linha-tempo li{gap:1px;padding:9px 0;font-size:15px;line-height:1.35;color:var(--corpo)}
   .linha-tempo b{font-size:1.13em}.ano{font-size:13px}
-  .linha-tempo li>*{opacity:.5}.linha-tempo li.aqui>*{transform:none}
 
-  /* 5. os quatro públicos descem em fios pela calha direita até o J; embaixo dele, o botão */
-  .parceiro{min-height:0}
-  .parceiro .wrap{min-height:0;display:block;padding-top:22svh;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  /* 5. o cubo desce a lista pela direita, linha por linha, e pousa no J; embaixo dele, o botão. Tudo na mesma tela */
+  .parceiro{min-height:0}.tem-3d:not(.parado) .parceiro::after{height:115svh}
+  .parceiro .wrap{min-height:0;display:block;padding-top:22svh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
   .parceiro h2{font-size:clamp(48px,14.4vw,82px)}
-  .parceiro p{font-size:17px;line-height:1.5;margin-top:16px}
-  .quem{width:calc(100% - 46px);margin-top:16px;font-size:17px}.quem span{min-height:46px}
-  .parceiro .acoes{flex-direction:column;margin-top:max(42svh,310px)}.parceiro .btn{text-align:center}
+  .parceiro p{font-size:17px;line-height:1.5;margin-top:24px}
+  .quem{width:calc(100% - 14px);margin-top:16px;font-size:17px}.quem span{min-height:46px}
+  .parceiro .acoes{flex-direction:column;margin-top:max(22svh,132px)}.parceiro .btn{text-align:center}
   .parceiro .btn span{padding:19px}
   footer .wrap{grid-template-columns:1fr}footer nav a{margin-top:0;background-position:0 38px}
   .j-parado{height:auto;width:78vw;top:74px;right:4vw}
@@ -199,3 +200,4 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;margin-top:-
 @media (max-width:860px) and (max-height:760px){.legenda{top:5px;font-size:13px}.legenda b{font-size:14px}.passo p{font-size:14px}.passo{padding:7px 0 8px}.linha-tempo li{padding-top:6px;padding-bottom:6px;font-size:14.5px}}
 .sem-3d .trilho-como .wrap,.sem-3d .trilho .wrap{min-height:0;padding-top:12vh;padding-bottom:4vh}.sem-3d .passos,.sem-3d .areas{margin-top:26px}.sem-3d .parceiro .acoes{margin-top:30px}.sem-3d .area{padding:16px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+@media (max-width:860px) and (max-height:600px){.js:not(.sem-3d) .linha-tempo{padding-bottom:12px}.linha-tempo li{padding-top:4px;padding-bottom:4px;font-size:14px;line-height:1.3}}
